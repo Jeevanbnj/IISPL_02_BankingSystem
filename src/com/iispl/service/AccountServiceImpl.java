@@ -28,8 +28,6 @@ public class AccountServiceImpl implements AccountService {
     // Search Account
     @Override
     public Account searchAccount(String accountNumber) {
-    	
-    	
     	return accountMap.get(accountNumber);
     }
 
