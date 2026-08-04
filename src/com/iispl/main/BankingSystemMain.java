@@ -1,11 +1,11 @@
 package com.iispl.main;
 
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 import com.iispl.model.Account;
 import com.iispl.model.Cheque;
 import com.iispl.repository.DataInitializer;
-import com.iispl.repository.NewChequesRepo;
 import com.iispl.service.AccountServiceImpl;
 import com.iispl.service.ChequeServiceImpl;
 
@@ -19,7 +19,6 @@ public class BankingSystemMain {
         ChequeServiceImpl chequeService = new ChequeServiceImpl(accountService);
         
         DataInitializer.loadData(accountService, chequeService);
-        NewChequesRepo.loadCheques();
         
         // Add code
         
@@ -42,7 +41,9 @@ public class BankingSystemMain {
             System.out.print("Enter your choice: ");
             choice = scanner.nextInt();
             scanner.nextLine();
-
+            
+            String accountNumber = null;
+            
             switch (choice) {
 
             case 1:
@@ -56,25 +57,27 @@ public class BankingSystemMain {
                 break;
 
             case 3:
-
-                
+            	System.out.println("Enter Account Number");
+            	accountNumber = scanner.nextLine();
+            	System.out.println("Enter the updated balance");
+            	BigDecimal newBalance = scanner.nextBigDecimal();
+            	accountService.updateBalance(accountNumber,newBalance);              
                 break;
 
             case 4:
-
-                
-
+            	System.out.println("Enter Account Number");
+            	accountNumber = scanner.nextLine();
+            	accountService.deleteAccount(accountNumber);
                 break;
 
             case 5:
 
-                
+            	accountService.displayAllAccounts();
 
                 break;
 
             case 6:
-            	
-            	
+
                 
                 break;
 
