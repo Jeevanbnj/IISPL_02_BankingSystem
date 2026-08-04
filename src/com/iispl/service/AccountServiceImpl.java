@@ -70,8 +70,20 @@ public class AccountServiceImpl implements AccountService {
     		System.out.println("No Accounts available");
     		return;
     	}
-    	for(Account account : accountMap.values()) {
-    		System.out.println(account);
-    	}
+    		System.out.println("-------------------------------------------------------------------------------------");
+            System.out.printf("%-15s %-15s %-15s %-20s%n",
+                    "ACCOUNT NO", "CUSTOMER NAME", "BALANCE", "BRANCH");
+            System.out.println("-------------------------------------------------------------------------------------");
+
+            accountMap.values().forEach(account -> 
+                    System.out.printf("%-15s %-15s %-15s %-20s%n",
+                    		account.getAccountNumber(),
+                    		account.getCustomerName(),
+                    		account.getBalance(),
+                    		account.getBranch())
+           );
+
+            System.out.println("-------------------------------------------------------------------------------------");
+        }
+	
     }
-}
