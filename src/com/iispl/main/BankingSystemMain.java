@@ -47,15 +47,30 @@ public class BankingSystemMain {
             switch (choice) {
 
             case 1:
-
-               
+            	System.out.println("Enter the Account Number:");
+            	String accountNumber = scanner.nextLine();
+            	System.out.println("Enter the Customer Name:");
+            	String customerName = scanner.nextLine();
+            	System.out.println("Enter the Balance:");
+            	BigDecimal balance = scanner.nextBigDecimal();
+            	scanner.nextLine();
+            	System.out.println("Enter the Branch:");
+            	String branch = scanner.nextLine();
+            	Account account = new Account(accountNumber,customerName,balance,branch);
+            	accountService.addAccount(account);
                 break;
 
             case 2:
-
-
-                break;
-
+            	System.out.println("Enter the account Number:");
+            	String accountNumber1 = scanner.nextLine();
+            	Account foundAccount = accountService.searchAccount(accountNumber1);
+            	if(foundAccount!=null) {
+            		System.out.println(foundAccount);
+            	}else {
+            		System.out.println("Account Not Found");
+            	}
+            	break;
+            	
             case 3:
             	System.out.println("Enter Account Number");
             	accountNumber = scanner.nextLine();
@@ -77,24 +92,34 @@ public class BankingSystemMain {
                 break;
 
             case 6:
-
+            	
+            	for(Cheque cheque : NewChequesRepo.chequeSet) {
+            		
+            		chequeService.processCheque(cheque);
+            		
+            	}
                 
                 break;
 
             case 7:
-
-                
+            	
+            	chequeService.displayCheques();
 
                 break;
 
             case 8:
 
-                
+            	 System.out.print("Enter Cheque Number to remove: ");
+
+                 chequeNumber = scanner.nextLine();
+
+                 chequeService.removeProcessedCheque(chequeNumber);
+            	
                 break;
 
             case 9:
 
-                
+                chequeService.displayBranchReport();
 
                 break;
 
