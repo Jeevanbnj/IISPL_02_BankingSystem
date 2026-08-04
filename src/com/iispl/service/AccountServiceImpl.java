@@ -29,18 +29,36 @@ public class AccountServiceImpl implements AccountService {
     // Update Balance
     @Override
     public void updateBalance(String accountNumber, BigDecimal newBalance) {
-        
-    }
-
+    	Account account = accountMap.get(accountNumber);
+    	if(account == null) {
+    		System.out.println("Account not found");
+    		return;
+    	}
+    	account.setBalance(newBalance);
+    	
+    }	
     // Delete Account
     @Override
     public void deleteAccount(String accountNumber) {
-
+    	if(accountMap.containsKey(accountNumber)){
+    		accountMap.remove(accountNumber);
+    		System.out.println("Account removed successfully");
+    	}
+    	else {
+    		System.out.println("Account not found");
+    		return;
+    	}
     }
 
     // Display All Accounts
     @Override
     public void displayAllAccounts() {
-
+    	if(accountMap.isEmpty()) {
+    		System.out.println("No Accounts available");
+    		return;
+    	}
+    	for(Account account : accountMap.values()) {
+    		System.out.println(account);
+    	}
     }
 }
