@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
+import com.iispl.exception.AccountNotFoundException;
+import com.iispl.exception.DuplicateAccountException;
 import com.iispl.model.Account;
 
 public class AccountServiceImpl implements AccountService {
@@ -16,16 +18,12 @@ public class AccountServiceImpl implements AccountService {
 
     // Add Account
     @Override
-    public void addAccount(Account account) {
+    public void addAccount(Account account){
 
-        String result;
 
-        if (accountMap.containsKey(account.getAccountNumber())) {
-            result = "ACCOUNT ALREADY EXISTS";
-        } else {
             accountMap.put(account.getAccountNumber(), account);
-            result = "ACCOUNT ADDED SUCCESSFULLY";
-        }
+            String result = "ACCOUNT ADDED SUCCESSFULLY";
+        
 
         System.out.printf("| %-20s | %-30s |%n",
                 account.getAccountNumber(),

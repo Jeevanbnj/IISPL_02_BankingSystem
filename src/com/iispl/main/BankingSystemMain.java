@@ -3,6 +3,8 @@ package com.iispl.main;
 import java.math.BigDecimal;
 import java.util.Scanner;
 
+import com.iispl.exception.AccountNotFoundException;
+import com.iispl.exception.DuplicateAccountException;
 import com.iispl.model.Account;
 import com.iispl.model.Cheque;
 import com.iispl.repository.DataInitializer;
@@ -49,26 +51,30 @@ public class BankingSystemMain {
 
             case 1:
     
-            	addAccount();
+            	try {
+            		addAccount();
+            	}
+            	catch (DuplicateAccountException e) {
+            		System.out.println(e.getMessage());
+				}
                 break;
 
             case 2:
-            	System.out.println("Enter the account Number:");
-            	accountNumber = scanner.nextLine();
-            	Account foundAccount = accountService.searchAccount(accountNumber);
-            	if(foundAccount!=null) {
-            		System.out.println(foundAccount);
-            	}else {
-            		System.out.println("Account Not Found");
+            	try {
+            		searchAccount();
+            	}
+            	catch (AccountNotFoundException e) {
+            		System.out.println(e.getMessage());
             	}
             	break;
             	
             case 3:
-            	System.out.println("Enter Account Number");
-            	accountNumber = scanner.nextLine();
-            	System.out.println("Enter the updated balance");
-            	BigDecimal newBalance = scanner.nextBigDecimal();
-            	accountService.updateBalance(accountNumber,newBalance);              
+            	try {           
+            		updateBalance();
+            	}
+            	catch (AccountNotFoundException e) {
+            		System.out.println(e.getMessage());
+            	}
                 break;
 
             case 4:
@@ -137,14 +143,13 @@ public class BankingSystemMain {
 	}
 	
 	
-	public static void addAccount() {
+	public static void addAccount() throws DuplicateAccountException {
 		
 		
 		System.out.println("Enter the Account Number:");
     	String accountNumber = scanner.nextLine();
     	if(accountService.accountMap.containsKey(accountNumber)) {
-    		System.out.println("Account already Exist");
-    		return;
+    		throw new DuplicateAccountException();
     	}
     	System.out.println("Enter the Customer Name:");
     	String customerName = scanner.nextLine();
@@ -156,5 +161,28 @@ public class BankingSystemMain {
     	Account account = new Account(accountNumber,customerName,balance,branch);
     	accountService.addAccount(account);
 		
+	}
+	
+	public static void searchAccount() throws AccountNotFoundException {
+		System.out.println("Enter the account Number:");
+    	String accountNumber = scanner.nextLine();
+    	Account foundAccount = accountService.searchAccount(accountNumber);
+    	if(foundAccount!=null) {
+    		System.out.println(foundAccount);
+    	}else {
+    		throw new AccountNotFoundException();
+    	}
+	}
+	
+	public static void updateBalance() throws AccountNotFoundException {
+		System.out.println("Enter Account Number");
+    	String accountNumber = scanner.nextLine();
+    	Account account = accountService.searchAccount(accountNumber);
+    	if (account == null) {
+    		throw new AccountNotFoundException();
+    	}
+    	System.out.println("Enter the updated balance");
+    	BigDecimal newBalance = scanner.nextBigDecimal();
+    	accountService.updateBalance(accountNumber,newBalance);   
 	}
 }
