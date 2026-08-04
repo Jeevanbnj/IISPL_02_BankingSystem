@@ -43,6 +43,8 @@ public class BankingSystemMain {
             choice = scanner.nextInt();
             scanner.nextLine();
 
+            String chequeNumber;
+            
             switch (choice) {
 
             case 1:
@@ -86,12 +88,17 @@ public class BankingSystemMain {
 
             case 8:
 
-                
+            	 System.out.print("Enter Cheque Number to remove: ");
+
+                 chequeNumber = scanner.nextLine();
+
+                 chequeService.removeProcessedCheque(chequeNumber);
+            	
                 break;
 
             case 9:
 
-                
+                chequeService.displayBranchReport();
 
                 break;
 
