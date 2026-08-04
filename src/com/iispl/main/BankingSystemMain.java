@@ -12,16 +12,15 @@ import com.iispl.service.ChequeServiceImpl;
 
 public class BankingSystemMain {
 
-	public static void main(String[] args) {
-		
-		Scanner scanner = new Scanner(System.in);
+	public static Scanner scanner = new Scanner(System.in);
+	public static AccountServiceImpl accountService = new AccountServiceImpl();
+	public static ChequeServiceImpl chequeService = new ChequeServiceImpl(accountService);
 
-        AccountServiceImpl accountService = new AccountServiceImpl();
-        ChequeServiceImpl chequeService = new ChequeServiceImpl(accountService);
-        
-        DataInitializer.loadData(accountService, chequeService);
-        NewChequesRepo.loadCheques();
-        
+	
+	
+	public static void main(String[] args) {
+		DataInitializer.loadData(accountService, chequeService);
+		NewChequesRepo.loadCheques();
         // Add code
         
         int choice;
@@ -49,17 +48,8 @@ public class BankingSystemMain {
             switch (choice) {
 
             case 1:
-            	System.out.println("Enter the Account Number:");
-            	accountNumber = scanner.nextLine();
-            	System.out.println("Enter the Customer Name:");
-            	String customerName = scanner.nextLine();
-            	System.out.println("Enter the Balance:");
-            	BigDecimal balance = scanner.nextBigDecimal();
-            	scanner.nextLine();
-            	System.out.println("Enter the Branch:");
-            	String branch = scanner.nextLine();
-            	Account account = new Account(accountNumber,customerName,balance,branch);
-            	accountService.addAccount(account);
+    
+            	addAccount();
                 break;
 
             case 2:
@@ -138,6 +128,27 @@ public class BankingSystemMain {
 
         scanner.close();
         
-        
+	}
+	
+	
+	public static void addAccount() {
+		
+		
+		System.out.println("Enter the Account Number:");
+    	String accountNumber = scanner.nextLine();
+    	if(accountService.accountMap.containsKey(accountNumber)) {
+    		System.out.println("Account already Exist");
+    		return;
+    	}
+    	System.out.println("Enter the Customer Name:");
+    	String customerName = scanner.nextLine();
+    	System.out.println("Enter the Balance:");
+    	BigDecimal balance = scanner.nextBigDecimal();
+    	scanner.nextLine();
+    	System.out.println("Enter the Branch:");
+    	String branch = scanner.nextLine();
+    	Account account = new Account(accountNumber,customerName,balance,branch);
+    	accountService.addAccount(account);
+		
 	}
 }

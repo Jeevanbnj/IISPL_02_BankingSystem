@@ -8,7 +8,7 @@ import com.iispl.model.Account;
 
 public class AccountServiceImpl implements AccountService {
 
-    private Map<String, Account> accountMap;
+    public Map<String, Account> accountMap;
 
     public AccountServiceImpl() {
         accountMap = new HashMap<>();
