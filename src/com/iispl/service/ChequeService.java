@@ -19,8 +19,7 @@ public class ChequeService {
 
         this.accountService = accountService;
         processedChequeNumbers = new HashSet<>();
-        
-        
+
         
 
         // Add lambda expression in the constructor

@@ -1,21 +1,24 @@
 package com.iispl.model;
 
+import java.math.BigDecimal;
+
 public class Cheque {
 
     private String chequeNumber;
     private String accountNumber;
-    private double amount;
+    private BigDecimal amount;
     private String branch;
 
-    public Cheque(String chequeNumber, String accountNumber,
-                   double amount, String branch) {
-        this.chequeNumber = chequeNumber;
-        this.accountNumber = accountNumber;
-        this.amount = amount;
-        this.branch = branch;
-    }
 
-    public String getChequeNumber() {
+    public Cheque(String chequeNumber, String accountNumber, BigDecimal amount, String branch) {
+		super();
+		this.chequeNumber = chequeNumber;
+		this.accountNumber = accountNumber;
+		this.amount = amount;
+		this.branch = branch;
+	}
+
+	public String getChequeNumber() {
         return chequeNumber;
     }
 
@@ -30,16 +33,17 @@ public class Cheque {
     public void setAccountNumber(String accountNumber) {
         this.accountNumber = accountNumber;
     }
+    
 
-    public double getAmount() {
-        return amount;
-    }
+    public BigDecimal getAmount() {
+		return amount;
+	}
 
-    public void setAmount(double amount) {
-        this.amount = amount;
-    }
+	public void setAmount(BigDecimal amount) {
+		this.amount = amount;
+	}
 
-    public String getBranch() {
+	public String getBranch() {
         return branch;
     }
 

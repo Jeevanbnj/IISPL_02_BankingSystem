@@ -1,21 +1,23 @@
 package com.iispl.model;
 
+import java.math.BigDecimal;
+
 public class Account {
 
     private String accountNumber;
     private String customerName;
-    private double balance;
+    private BigDecimal balance;
     private String branch;
 
-    public Account(String accountNumber, String customerName,
-                   double balance, String branch) {
-        this.accountNumber = accountNumber;
-        this.customerName = customerName;
-        this.balance = balance;
-        this.branch = branch;
-    }
+    public Account(String accountNumber, String customerName, BigDecimal balance, String branch) {
+		super();
+		this.accountNumber = accountNumber;
+		this.customerName = customerName;
+		this.balance = balance;
+		this.branch = branch;
+	}
 
-    public String getAccountNumber() {
+	public String getAccountNumber() {
         return accountNumber;
     }
 
@@ -31,15 +33,16 @@ public class Account {
         this.customerName = customerName;
     }
 
-    public double getBalance() {
-        return balance;
-    }
 
-    public void setBalance(double balance) {
-        this.balance = balance;
-    }
+    public BigDecimal getBalance() {
+		return balance;
+	}
 
-    public String getBranch() {
+	public void setBalance(BigDecimal balance) {
+		this.balance = balance;
+	}
+
+	public String getBranch() {
         return branch;
     }
 
