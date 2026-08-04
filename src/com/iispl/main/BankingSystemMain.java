@@ -5,8 +5,8 @@ import java.util.Scanner;
 import com.iispl.model.Account;
 import com.iispl.model.Cheque;
 import com.iispl.repository.DataInitializer;
-import com.iispl.service.AccountService;
-import com.iispl.service.ChequeService;
+import com.iispl.service.AccountServiceImpl;
+import com.iispl.service.ChequeServiceImpl;
 
 public class BankingSystemMain {
 
@@ -14,8 +14,8 @@ public class BankingSystemMain {
 		
 		Scanner scanner = new Scanner(System.in);
 
-        AccountService accountRepository = new AccountService();
-        ChequeService chequeService = new ChequeService(accountRepository);
+        AccountServiceImpl accountRepository = new AccountServiceImpl();
+        ChequeServiceImpl chequeService = new ChequeServiceImpl(accountRepository);
         
         DataInitializer.loadData(accountRepository, chequeService);
         

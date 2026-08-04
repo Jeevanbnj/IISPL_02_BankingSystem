@@ -2,14 +2,14 @@ package com.iispl.repository;
 
 import com.iispl.model.Account;
 import com.iispl.model.Cheque;
-import com.iispl.service.AccountService;
-import com.iispl.service.ChequeService;
+import com.iispl.service.AccountServiceImpl;
+import com.iispl.service.ChequeServiceImpl;
 import java.math.BigDecimal;
 
 public class DataInitializer {
 
-    public static void loadData(AccountService accountService,
-                                 ChequeService chequeService) {
+    public static void loadData(AccountServiceImpl accountService,
+                                 ChequeServiceImpl chequeService) {
 
     	
     	// ---------------- ACCOUNTS ----------------

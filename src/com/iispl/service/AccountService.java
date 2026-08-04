@@ -1,41 +1,18 @@
 package com.iispl.service;
 
 import java.math.BigDecimal;
-import java.util.HashMap;
-import java.util.Map;
 
 import com.iispl.model.Account;
 
-public class AccountService {
+public interface AccountService {
 
-    private Map<String, Account> accountMap;
+    void addAccount(Account account);
 
-    public AccountService() {
-        accountMap = new HashMap<>();
-    }
+    Account searchAccount(String accountNumber);
 
-    // Add Account
-    public void addAccount(Account account) {
-    	
-    }
+    void updateBalance(String accountNumber, BigDecimal newBalance);
 
-    // Search Account
-    public Account searchAccount(String accountNumber) {
-    	return null;
-    }
+    void deleteAccount(String accountNumber);
 
-    // Update Balance
-    public void updateBalance(String accountNumber, BigDecimal newBalance) {
-        
-    }
-
-    // Delete Account
-    public void deleteAccount(String accountNumber) {
-
-    }
-
-    // Display All Accounts
-    public void displayAllAccounts() {
-
-    }
+    void displayAllAccounts();
 }
