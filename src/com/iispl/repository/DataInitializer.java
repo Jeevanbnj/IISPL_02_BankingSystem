@@ -12,7 +12,6 @@ public class DataInitializer {
                                  ChequeService chequeService) {
 
     	
-
     	// ---------------- ACCOUNTS ----------------
 
     	accountService.addAccount(

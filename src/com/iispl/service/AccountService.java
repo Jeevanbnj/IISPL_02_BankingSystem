@@ -1,5 +1,6 @@
 package com.iispl.service;
 
+import java.math.BigDecimal;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -24,7 +25,7 @@ public class AccountService {
     }
 
     // Update Balance
-    public void updateBalance(String accountNumber, double newBalance) {
+    public void updateBalance(String accountNumber, BigDecimal newBalance) {
         
     }
 
