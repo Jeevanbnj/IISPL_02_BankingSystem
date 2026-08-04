@@ -74,13 +74,17 @@ public class BankingSystemMain {
 
             case 6:
             	
-            	
+            	for(Cheque cheque : NewChequesRepo.chequeSet) {
+            		
+            		chequeService.processCheque(cheque);
+            		
+            	}
                 
                 break;
 
             case 7:
-
-                
+            	
+            	chequeService.displayCheques();
 
                 break;
 
