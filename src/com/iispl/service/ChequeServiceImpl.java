@@ -38,43 +38,36 @@ public class ChequeServiceImpl implements ChequeService {
     @Override
     public void processCheque(Cheque cheque) {
 
-        // 1. Validate account
-    	
-    	Account account = accountService.searchAccount(cheque.getAccountNumber());
-    	if(account == null) {
-    		System.out.println("Account is not Found");
-    		return;
-    	}
-    	
-        // 2. Check duplicate cheque number
-    	
-    	if(processedChequeNumbers.contains(cheque.getChequeNumber())) {
-    		System.out.println("Error : Duplicate Account Found");
-    	}
+        String result;
 
-        // 3. Add cheque to TreeSet
-    	
-    	chequeSet.add(cheque);
+        // 1. Validate Account
+        Account account = accountService.searchAccount(cheque.getAccountNumber());
 
-        // 4. Add cheque number to HashSet
-    	
-    	processedChequeNumbers.add(cheque.getChequeNumber());
-   
+        if (account == null) {
+            result = "ACCOUNT NOT FOUND";
+        }
+        // 2. Check Duplicate Cheque
+        else if (processedChequeNumbers.contains(cheque.getChequeNumber())) {
+            result = "DUPLICATE CHEQUE";
+        }
+        else {
+            // 3. Add Cheque
+            chequeSet.add(cheque);
 
-        // 5. Update branch count
-    	String branch = cheque.getBranch();
-    	if(branchProcessingCount.containsKey(branch)) {
-    		int count = branchProcessingCount.get(branch);
-    		
-    		branchProcessingCount.put(branch, count + 1);
-    	}else {
-    		branchProcessingCount.put(branch, 1);
-    	}
+            // 4. Store Processed Cheque Number
+            processedChequeNumbers.add(cheque.getChequeNumber());
 
+            // 5. Update Branch Count
+            branchProcessingCount.merge(cheque.getBranch(), 1, Integer::sum);
 
-        System.out.println("Cheque processed successfully.");
+            result = "PROCESSED SUCCESSFULLY";
+        }
+
+        // Print Result
+        System.out.printf("| %-15s | %-30s |%n",
+                cheque.getChequeNumber(),
+                result);
     }
-
     // Display cheques in priority order
     @Override
     public void displayCheques() {

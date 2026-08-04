@@ -17,12 +17,19 @@ public class AccountServiceImpl implements AccountService {
     // Add Account
     @Override
     public void addAccount(Account account) {
-    	if(accountMap.containsKey(account.getAccountNumber())) {
-    		System.out.println("Account already Exist");
-    	}else {
-    		accountMap.put(account.getAccountNumber(), account);
-    		System.out.println("Account Added Successfully");
-    	}  	
+
+        String result;
+
+        if (accountMap.containsKey(account.getAccountNumber())) {
+            result = "ACCOUNT ALREADY EXISTS";
+        } else {
+            accountMap.put(account.getAccountNumber(), account);
+            result = "ACCOUNT ADDED SUCCESSFULLY";
+        }
+
+        System.out.printf("| %-20s | %-30s |%n",
+                account.getAccountNumber(),
+                result);
     }
 
     // Search Account

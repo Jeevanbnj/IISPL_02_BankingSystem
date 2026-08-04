@@ -83,11 +83,17 @@ public class BankingSystemMain {
 
             case 6:
             	
+            	System.out.println("--------------------------------------------------------------");
+            	System.out.printf("| %-15s | %-30s |%n", "CHEQUE NUMBER", "RESULT");
+            	System.out.println("--------------------------------------------------------------");
+            	
             	for(Cheque cheque : NewChequesRepo.chequeSet) {
             		
             		chequeService.processCheque(cheque);
             		
             	}
+
+    
                 
                 break;
 
