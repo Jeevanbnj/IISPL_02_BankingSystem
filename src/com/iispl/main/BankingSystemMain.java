@@ -5,6 +5,7 @@ import java.util.Scanner;
 import com.iispl.model.Account;
 import com.iispl.model.Cheque;
 import com.iispl.repository.DataInitializer;
+import com.iispl.repository.NewChequesRepo;
 import com.iispl.service.AccountServiceImpl;
 import com.iispl.service.ChequeServiceImpl;
 
@@ -18,6 +19,7 @@ public class BankingSystemMain {
         ChequeServiceImpl chequeService = new ChequeServiceImpl(accountService);
         
         DataInitializer.loadData(accountService, chequeService);
+        NewChequesRepo.loadCheques();
         
         // Add code
         
@@ -71,7 +73,8 @@ public class BankingSystemMain {
                 break;
 
             case 6:
-
+            	
+            	
                 
                 break;
 
