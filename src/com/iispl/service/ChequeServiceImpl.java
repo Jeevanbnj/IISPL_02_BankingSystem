@@ -20,16 +20,16 @@ public class ChequeServiceImpl implements ChequeService {
         this.accountService = accountService;
         processedChequeNumbers = new HashSet<>();
 
-        
+        // Added lambda expression
+        chequeSet = new TreeSet<Cheque>((c1, c2) -> {
 
-        // Add lambda expression in the constructor
-        chequeSet = new TreeSet<>();
+        	if (!c1.getAmount().equals(c2.getAmount())) {
+        		return c2.getAmount().compareTo(c1.getAmount());
+        	}
+        	return c1.getChequeNumber().compareTo(c2.getChequeNumber());
+        });
         
-        
-        
-        
-        
-
+       
         branchProcessingCount = new HashMap<>();
     }
 
@@ -62,12 +62,37 @@ public class ChequeServiceImpl implements ChequeService {
     // Remove processed cheque
     @Override
     public void removeProcessedCheque(String chequeNumber) {
-        
+    	Cheque foundCheque = null;
+
+        for (Cheque cheque : chequeSet) {
+
+            if (cheque.getChequeNumber().equals(chequeNumber)) {
+                foundCheque = cheque;
+                break;
+            }
+        }
+
+        if (foundCheque == null) {
+            System.out.println("Cheque number not found");
+        }
+
+        chequeSet.remove(foundCheque);
+        System.out.println("Cheque removed from processed cheques list");
     }
 
     // Branch-wise report
     @Override
     public void displayBranchReport() {
+    	 if (branchProcessingCount.isEmpty()) {
+             System.out.println("No branch processing data.");
+             return;
+         }
 
+         System.out.println("\nBranch-wise Processing Report");
+
+         for (Map.Entry<String, Integer> entry : branchProcessingCount.entrySet()) {
+
+             System.out.println(entry.getKey() + " : " + entry.getValue());
+         }
     }
 }
