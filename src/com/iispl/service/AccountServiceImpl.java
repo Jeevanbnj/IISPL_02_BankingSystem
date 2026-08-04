@@ -40,6 +40,7 @@ public class AccountServiceImpl implements AccountService {
     		return;
     	}
     	account.setBalance(newBalance);
+    	System.out.println("Balance updated");
     	
     }	
     // Delete Account

@@ -45,12 +45,12 @@ public class BankingSystemMain {
             scanner.nextLine();
 
             String chequeNumber;
-            
+            String accountNumber = null;
             switch (choice) {
 
             case 1:
             	System.out.println("Enter the Account Number:");
-            	String accountNumber = scanner.nextLine();
+            	accountNumber = scanner.nextLine();
             	System.out.println("Enter the Customer Name:");
             	String customerName = scanner.nextLine();
             	System.out.println("Enter the Balance:");
@@ -64,8 +64,8 @@ public class BankingSystemMain {
 
             case 2:
             	System.out.println("Enter the account Number:");
-            	String accountNumber1 = scanner.nextLine();
-            	Account foundAccount = accountService.searchAccount(accountNumber1);
+            	accountNumber = scanner.nextLine();
+            	Account foundAccount = accountService.searchAccount(accountNumber);
             	if(foundAccount!=null) {
             		System.out.println(foundAccount);
             	}else {
@@ -74,21 +74,22 @@ public class BankingSystemMain {
             	break;
             	
             case 3:
-
-                
+            	System.out.println("Enter Account Number");
+            	accountNumber = scanner.nextLine();
+            	System.out.println("Enter the updated balance");
+            	BigDecimal newBalance = scanner.nextBigDecimal();
+            	accountService.updateBalance(accountNumber,newBalance);              
                 break;
 
             case 4:
-
-                
-
+            	System.out.println("Enter Account Number");
+            	accountNumber = scanner.nextLine();
+            	accountService.deleteAccount(accountNumber);
                 break;
 
             case 5:
-
-                
-
-                break;
+            	accountService.displayAllAccounts();
+            	break;
 
             case 6:
             	
