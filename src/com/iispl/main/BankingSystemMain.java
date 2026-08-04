@@ -14,12 +14,99 @@ public class BankingSystemMain {
 		
 		Scanner scanner = new Scanner(System.in);
 
-        AccountServiceImpl accountRepository = new AccountServiceImpl();
-        ChequeServiceImpl chequeService = new ChequeServiceImpl(accountRepository);
+        AccountServiceImpl accountService = new AccountServiceImpl();
+        ChequeServiceImpl chequeService = new ChequeServiceImpl(accountService);
         
-        DataInitializer.loadData(accountRepository, chequeService);
+        DataInitializer.loadData(accountService, chequeService);
         
         // Add code
+        
+        int choice;
+
+        do {
+
+            System.out.println("\n===== CTS BANKING SYSTEM =====");
+            System.out.println("1. Add Account");
+            System.out.println("2. Search Account");
+            System.out.println("3. Update Balance");
+            System.out.println("4. Delete Account");
+            System.out.println("5. Display All Accounts");
+            System.out.println("6. Process Cheque");
+            System.out.println("7. Display Cheques");
+            System.out.println("8. Remove Processed Cheque");
+            System.out.println("9. Branch-wise Processing Report");
+            System.out.println("0. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = scanner.nextInt();
+            scanner.nextLine();
+
+            switch (choice) {
+
+            case 1:
+
+               
+                break;
+
+            case 2:
+
+
+                break;
+
+            case 3:
+
+                
+                break;
+
+            case 4:
+
+                
+
+                break;
+
+            case 5:
+
+                
+
+                break;
+
+            case 6:
+
+                
+                break;
+
+            case 7:
+
+                
+
+                break;
+
+            case 8:
+
+                
+                break;
+
+            case 9:
+
+                
+
+                break;
+
+            case 0:
+
+                System.out.println("Thank you.");
+
+                break;
+
+            default:
+
+                System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 0);
+
+        scanner.close();
+        
         
 	}
 }
