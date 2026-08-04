@@ -13,6 +13,11 @@ public class DataInitializer {
 
     	
     	// ---------------- ACCOUNTS ----------------
+    	
+    	System.out.println("-----------------------------------------------------------------");
+    	System.out.printf("| %-20s | %-30s |%n", "ACCOUNT NUMBER", "RESULT");
+    	System.out.println("-----------------------------------------------------------------");
+
 
     	accountService.addAccount(
     	        new Account("ACC101", "Rahul Sharma",
@@ -36,6 +41,10 @@ public class DataInitializer {
 
 
     	// ---------------- CHEQUES ----------------
+    	
+    	System.out.println("--------------------------------------------------------------");
+    	System.out.printf("| %-15s | %-30s |%n", "CHEQUE NUMBER", "RESULT");
+    	System.out.println("--------------------------------------------------------------");
 
     	chequeService.processCheque(
     	        new Cheque("CHQ101", "ACC101",
